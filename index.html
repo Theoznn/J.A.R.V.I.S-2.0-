@@ -1,93 +1,38 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#080808">
-  <meta name="description" content="J.A.R.V.I.S. — Assistente inteligente">
-  <title>J.A.R.V.I.S. — Assistente</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080808"><title>J.A.R.V.I.S. — Assistente</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div class="ambient ambient-one"></div>
-  <div class="ambient ambient-two"></div>
-  <div class="app-shell">
-    <aside class="sidebar" id="sidebar">
-      <a class="brand" href="#" aria-label="JARVIS início">
-        <span class="brand-mark">J</span>
-        <span><strong>J.A.R.V.I.S.</strong><small>PERSONAL AI SYSTEM</small></span>
-      </a>
-      <button class="new-chat" id="newChat"><span>＋</span> Nova conversa</button>
-      <div class="side-label">ESPAÇO DE TRABALHO</div>
-      <button class="side-link active" data-view="assistant"><span class="side-icon">◈</span> Assistente</button>
-      <button class="side-link" data-view="history"><span class="side-icon">◷</span> Histórico</button>
-      <div class="sidebar-bottom">
-        <div class="system-card">
-          <span class="status-dot"></span>
-          <div><strong>Sistema visual ativo</strong><small>Conexão de IA pendente</small></div>
-        </div>
-        <div class="profile"><div class="avatar">S</div><div><strong>Senhor</strong><small>Interface pessoal</small></div><span class="profile-more">•••</span></div>
-      </div>
-    </aside>
-
-    <main class="main">
-      <header class="topbar">
-        <button class="mobile-menu" id="mobileMenu" aria-label="Abrir menu">☰</button>
-        <div class="breadcrumb"><span>J.A.R.V.I.S.</span><i>/</i><strong id="pageName">Assistente</strong></div>
-        <div class="top-actions"><span class="system-pill"><b></b> INTERFACE ONLINE</span><button class="icon-button" id="settingsBtn" aria-label="Configurações">⚙</button></div>
-      </header>
-
-      <section class="workspace" id="assistantView">
-        <div class="welcome">
-          <div class="eyebrow"><span></span> SISTEMA DE ASSISTÊNCIA PESSOAL</div>
-          <h1>À sua disposição,<br><em>senhor.</em></h1>
-          <p>Inteligência, informação e assistência em um só lugar.</p>
-        </div>
-
-        <div class="reactor-wrap">
-          <div class="reactor-caption"><span class="caption-line"></span><span id="reactorStatus">AGUARDANDO COMANDO</span><span class="caption-line"></span></div>
-          <button class="reactor" id="reactor" aria-label="Ativar assistente">
-            <span class="reactor-orbit orbit-a"></span><span class="reactor-orbit orbit-b"></span>
-            <span class="reactor-ring ring-a"></span><span class="reactor-ring ring-b"></span>
-            <span class="reactor-core"><span class="core-glyph">J</span></span>
-            <span class="reactor-spark spark-a"></span><span class="reactor-spark spark-b"></span>
-          </button>
-          <div class="reactor-hint">TOQUE NO NÚCLEO PARA ATIVAR A ESCUTA</div>
-        </div>
-
-        <div class="conversation" id="conversation" aria-live="polite">
-          <div class="message assistant-message">
-            <div class="message-mark">J</div>
-            <div class="message-content"><span class="message-author">J.A.R.V.I.S. <small>AGORA</small></span><p>Olá, senhor. No que posso ajudar?</p></div>
-          </div>
-        </div>
-
-        <div class="composer-wrap">
-          <form class="composer" id="chatForm">
-            <button type="button" class="composer-tool" id="attachBtn" aria-label="Anexar arquivo" title="Anexar arquivo">＋</button>
-            <input id="fileInput" type="file" accept="image/*,.pdf,.txt" hidden>
-            <input id="messageInput" autocomplete="off" placeholder="Escreva sua solicitação..." aria-label="Sua mensagem">
-            <button type="button" class="composer-tool mic-button" id="micBtn" aria-label="Falar" title="Falar">⌁</button>
-            <button class="send-button" type="submit" aria-label="Enviar mensagem">↑</button>
-          </form>
-          <div class="composer-foot"><span>J.A.R.V.I.S. AI</span><span>As respostas de IA precisam de uma conexão com o servidor.</span></div>
-        </div>
-      </section>
-
-      <section class="history-view hidden" id="historyView">
-        <div class="eyebrow"><span></span> REGISTROS</div><h2>Histórico de conversas</h2>
-        <p>Suas conversas desta sessão aparecerão aqui.</p>
-        <div class="empty-state">◷<span>Nenhuma conversa salva ainda.</span></div>
-      </section>
-
-      <footer class="footer"><span>J.A.R.V.I.S. <b>AI</b></span><span>DESIGNED FOR CLARITY · BUILT FOR ASSISTANCE</span></footer>
-    </main>
-  </div>
-
-  <div class="toast" id="toast" role="status"></div>
-  <script src="app.js"></script>
-</body>
-</html>
+<div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+<div class="app-shell">
+<aside class="sidebar" id="sidebar">
+<a class="brand" href="#"><span class="brand-mark">J</span><span><strong>J.A.R.V.I.S.</strong><small>PERSONAL AI SYSTEM</small></span></a>
+<button class="new-chat" id="newChat"><span>＋</span> Nova conversa</button>
+<div class="side-label">ESPAÇO DE TRABALHO</div>
+<button class="side-link active" data-view="assistant"><span class="side-icon">◈</span> Assistente</button>
+<button class="side-link" data-view="history"><span class="side-icon">◷</span> Histórico</button>
+<div class="sidebar-bottom"><div class="system-card"><span class="status-dot"></span><div><strong id="connectionText">Verificando servidor</strong><small id="connectionSub">Conexão com IA</small></div></div>
+<div class="profile"><div class="avatar">S</div><div><strong>Senhor</strong><small>Interface pessoal</small></div><span class="profile-more">•••</span></div></div>
+</aside>
+<main class="main">
+<header class="topbar"><button class="mobile-menu" id="mobileMenu" aria-label="Abrir menu">☰</button>
+<div class="breadcrumb"><span>J.A.R.V.I.S.</span><i>/</i><strong id="pageName">Assistente</strong></div>
+<div class="top-actions"><span class="system-pill"><b></b> INTERFACE ONLINE</span><button class="voice-toggle active" id="voiceToggle">♫ VOZ ON</button><button class="icon-button" id="settingsBtn" aria-label="Configurações">⚙</button></div></header>
+<section class="workspace" id="assistantView">
+<div class="welcome"><div class="eyebrow"><span></span> SISTEMA DE ASSISTÊNCIA PESSOAL</div><h1>À sua disposição,<br><em>senhor.</em></h1><p>Inteligência, informação e assistência em um só lugar.</p></div>
+<div class="reactor-wrap"><div class="reactor-caption"><span class="caption-line"></span><span id="reactorStatus">AGUARDANDO COMANDO</span><span class="caption-line"></span></div>
+<button class="reactor" id="reactor" aria-label="Ativar assistente"><span class="reactor-orbit orbit-a"></span><span class="reactor-orbit orbit-b"></span><span class="reactor-ring ring-a"></span><span class="reactor-ring ring-b"></span><span class="reactor-core"><span class="core-glyph">J</span></span><span class="reactor-spark spark-a"></span><span class="reactor-spark spark-b"></span></button>
+<div class="reactor-hint">TOQUE NO NÚCLEO PARA ATIVAR A ESCUTA</div></div>
+<div class="conversation" id="conversation" aria-live="polite"><div class="message assistant-message"><div class="message-mark">J</div><div class="message-content"><span class="message-author">J.A.R.V.I.S. <small>AGORA</small></span><p>Olá, senhor. No que posso ajudar?</p></div></div></div>
+<div class="composer-wrap"><form class="composer" id="chatForm"><button type="button" class="composer-tool" id="attachBtn" aria-label="Anexar arquivo">＋</button><input id="fileInput" type="file" accept="image/*,.pdf,.txt" hidden><input id="messageInput" autocomplete="off" placeholder="Escreva sua solicitação..." aria-label="Sua mensagem"><button type="button" class="composer-tool mic-button" id="micBtn" aria-label="Falar">⌁</button><button class="send-button" type="submit" aria-label="Enviar mensagem">↑</button></form>
+<div class="composer-foot"><span>J.A.R.V.I.S. AI</span><span>Conectado ao servidor quando configurado</span></div></div>
+</section>
+<section class="history-view hidden" id="historyView"><div class="eyebrow"><span></span> REGISTROS</div><h2>Histórico de conversas</h2><p>O histórico desta sessão aparece na área do assistente.</p><div class="empty-state">◷<span>Use “Nova conversa” para começar novamente.</span></div></section>
+<footer class="footer"><span>J.A.R.V.I.S. <b>AI</b></span><span>DESIGNED FOR CLARITY · BUILT FOR ASSISTANCE</span></footer>
+</main></div><div class="toast" id="toast" role="status"></div><script src="app.js"></script>
+</body></html>
