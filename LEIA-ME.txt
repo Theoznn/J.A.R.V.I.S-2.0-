@@ -1,0 +1,35 @@
+J.A.R.V.I.S. — BACKEND OPENAI
+
+O QUE ESTE PACOTE FAZ
+- Entrega a interface preta/dourada com voz do navegador.
+- Cria um servidor Node.js/Express.
+- Recebe mensagens em /api/chat e encaminha para a API da OpenAI.
+- Mantém um contexto curto por sessão em memória.
+- Mantém a chave secreta no servidor (nunca no navegador).
+
+IMPORTANTE SOBRE PUBLICAÇÃO
+GitHub Pages hospeda apenas arquivos estáticos. Ele NÃO executa server.js.
+A pasta public/ é a interface; o server.js precisa ser publicado em um serviço que execute Node.js.
+Quando o backend estiver hospedado, a interface precisará chamar o endereço HTTPS desse servidor
+em vez de /api/chat no mesmo domínio. Esta etapa não está automaticamente concluída pelo ZIP.
+
+CONFIGURAÇÃO LOCAL (com ajuda de um responsável)
+1. Instale Node.js 20 ou superior no computador.
+2. Extraia este ZIP.
+3. Copie .env.example para um arquivo chamado .env.
+4. Coloque a chave da API da OpenAI em OPENAI_API_KEY. Não compartilhe a chave.
+5. No terminal, dentro da pasta do projeto, execute: npm install
+6. Execute: npm start
+7. Abra http://localhost:3000
+
+MODELO
+O padrão é gpt-4.1-mini. Pode ser alterado pela variável OPENAI_MODEL no servidor, conforme os modelos
+disponíveis para a conta da API.
+
+LIMITAÇÕES DESTA VERSÃO
+- A memória fica apenas na RAM do servidor e é apagada quando o servidor reinicia.
+- Ainda não há pesquisa na web, análise real de imagens, upload de documentos, autenticação,
+  banco de dados, proteção contra abuso ou implantação automática.
+- A API da OpenAI pode ter cobrança separada da assinatura do ChatGPT. A configuração da conta
+  e pagamentos deve ser feita com um responsável.
+- A fala usa a voz disponível no navegador/Android, não a gravação original do dublador.
