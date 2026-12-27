@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080909">
+  <title>J.A.R.V.I.S. — Assistente</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">J</span><span>J.A.R.V.I.S.<small>PERSONAL AI SYSTEM</small></span></a>
+    <div class="status"><i id="statusDot"></i><span id="statusText">VERIFICANDO SISTEMA</span></div>
+    <button class="icon-btn" id="settingsBtn" aria-label="Configurações">⚙</button>
+  </header>
+
+  <main class="layout">
+    <aside class="side-panel">
+      <button class="new-chat" id="newChat">＋ <span>NOVA CONVERSA</span></button>
+      <div class="side-label">SISTEMA</div>
+      <div class="side-item active"><span>◈</span> Assistente</div>
+      <div class="side-item"><span>⌕</span> Pesquisa online <small>integrada</small></div>
+      <div class="side-item"><span>▧</span> Análise de imagens</div>
+      <div class="side-bottom">
+        <div class="mini-core"><span></span></div>
+        <div><b>J.A.R.V.I.S. CORE</b><small>Interface inicial</small></div>
+      </div>
+    </aside>
+
+    <section class="workspace">
+      <div class="hero" id="hero">
+        <div class="eyebrow"><span></span> SISTEMA DE INTELIGÊNCIA ARTIFICIAL</div>
+        <div class="reactor-wrap" id="reactor">
+          <div class="reactor-ring ring-a"></div><div class="reactor-ring ring-b"></div>
+          <div class="reactor-ring ring-c"></div><div class="reactor-core"><div class="core-inner">J</div></div>
+          <div class="orbit-dot dot-a"></div><div class="orbit-dot dot-b"></div>
+        </div>
+        <h1>À sua disposição,<br><em>senhor.</em></h1>
+        <p class="hero-sub" id="heroSub">Inteligência, pesquisa e assistência em um só lugar.</p>
+        <button class="greet-btn" id="greetBtn">▶ &nbsp; INICIAR ASSISTENTE</button>
+      </div>
+
+      <div class="chat-area hidden" id="chatArea">
+        <div class="chat-heading"><span>CONVERSA ATUAL</span><span class="live-label">● ONLINE</span></div>
+        <div class="messages" id="messages"></div>
+      </div>
+
+      <div class="composer-wrap">
+        <div class="attachment-preview hidden" id="attachmentPreview"></div>
+        <form class="composer" id="chatForm">
+          <label class="attach-btn" title="Enviar imagem" for="imageInput">＋</label>
+          <input id="imageInput" type="file" accept="image/*" hidden>
+          <textarea id="messageInput" rows="1" placeholder="Pergunte qualquer coisa ao J.A.R.V.I.S...."></textarea>
+          <button type="button" class="mic-btn" id="micBtn" title="Falar">⌁</button>
+          <button type="submit" class="send-btn" id="sendBtn" aria-label="Enviar">➤</button>
+        </form>
+        <div class="composer-note">J.A.R.V.I.S. pode cometer erros. Verifique informações importantes.</div>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="settingsDialog">
+    <form method="dialog" class="dialog-head"><div><span class="eyebrow">PREFERÊNCIAS</span><h2>Configurações</h2></div><button class="icon-btn">✕</button></form>
+    <label class="setting-row"><span>Falar respostas automaticamente<small>Usa a voz disponível no navegador.</small></span><input type="checkbox" id="autoSpeak" checked></label>
+    <label class="setting-row"><span>Voz do assistente<small>Selecione uma voz instalada no dispositivo.</small></span><select id="voiceSelect"><option value="">Automática (português)</option></select></label>
+    <label class="setting-row"><span>Velocidade da fala</span><input type="range" id="speechRate" min=".8" max="1.15" step=".05" value=".95"></label>
+    <p class="settings-foot">A voz original da dublagem não está incluída. Selecione uma voz licenciada disponível no seu dispositivo.</p>
+  </dialog>
+
+  <script src="/app.js"></script>
+</body>
+</html>
