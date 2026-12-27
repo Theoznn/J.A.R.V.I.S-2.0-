@@ -1,107 +1,83 @@
-import "dotenv/config";
-import express from "express";
-import multer from "multer";
-import OpenAI from "openai";
-import path from "node:path";
-import { fileURLToPath } from "node:url";
+require("dotenv").config();
 
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const express = require("express");
+const path = require("path");
+const OpenAI = require("openai");
+
 const app = express();
-const upload = multer({
-  storage: multer.memoryStorage(),
-  limits: { fileSize: 8 * 1024 * 1024 },
-  fileFilter: (_req, file, cb) => {
-    if (file.mimetype.startsWith("image/")) cb(null, true);
-    else cb(new Error("Por enquanto, envie apenas imagens."));
-  }
-});
+const PORT = process.env.PORT || 3000;
+const MODEL = process.env.OPENAI_MODEL || "gpt-4.1-mini";
 
-app.use(express.json({ limit: "12mb" }));
+app.use(express.json({ limit: "10mb" }));
 app.use(express.static(path.join(__dirname, "public")));
 
-const client = process.env.OPENAI_API_KEY
-  ? new OpenAI({ apiKey: process.env.OPENAI_API_KEY })
-  : null;
+const apiKey = process.env.OPENAI_API_KEY;
+const openai = apiKey ? new OpenAI({ apiKey }) : null;
 
-const systemInstructions = `
-Você é J.A.R.V.I.S., um assistente pessoal de IA inspirado em um assistente
-tecnológico sofisticado. Fale em português brasileiro, com educação, clareza,
-calma e profissionalismo. Chame o usuário de "senhor" ocasionalmente, sem
-exagerar. Seja inteligente, útil e natural. Explique seu raciocínio em resumo,
-sem expor pensamentos internos privados. Não invente fatos, fontes ou ações.
-Quando pesquisar na internet, use as fontes fornecidas pela ferramenta e cite
-links de forma clara. Se não souber algo, admita. Nunca diga que executou uma
-ação que não executou. Saudação inicial: "Olá, senhor. No que posso ajudar?"
-`;
+// Memória temporária por sessão. Em produção, use armazenamento persistente
+// e autenticação; este exemplo mantém apenas as últimas mensagens em RAM.
+const sessions = new Map();
+const MAX_MESSAGES = 16;
 
-app.get("/api/status", (_req, res) => {
-  res.json({ configured: Boolean(client), model: process.env.OPENAI_MODEL || "gpt-6.3-astra" });
+app.get("/api/health", (_req, res) => {
+  res.json({
+    status: "ok",
+    aiConfigured: Boolean(openai),
+    model: MODEL
+  });
 });
 
-app.post("/api/chat", upload.single("image"), async (req, res) => {
+app.post("/api/chat", async (req, res) => {
   try {
-    if (!client) {
+    if (!openai) {
       return res.status(503).json({
-        error: "A inteligência artificial ainda não foi conectada. Configure OPENAI_API_KEY no arquivo .env do servidor."
+        error: "Servidor ainda sem chave da OpenAI. Configure OPENAI_API_KEY no ambiente do servidor."
       });
     }
 
-    const message = String(req.body.message || "").trim();
-    if (!message && !req.file) return res.status(400).json({ error: "Digite uma mensagem ou envie uma imagem." });
+    const message = typeof req.body.message === "string" ? req.body.message.trim() : "";
+    const sessionId = typeof req.body.sessionId === "string" ? req.body.sessionId.slice(0, 100) : "default";
 
-    let history = [];
-    try { history = JSON.parse(req.body.history || "[]"); } catch { history = []; }
-    history = Array.isArray(history) ? history.slice(-12) : [];
+    if (!message) return res.status(400).json({ error: "Envie uma mensagem." });
+    if (message.length > 12000) return res.status(413).json({ error: "Mensagem muito longa." });
 
-    const userContent = [];
-    if (message) userContent.push({ type: "input_text", text: message });
-    if (req.file) {
-      const base64 = req.file.buffer.toString("base64");
-      userContent.push({
-        type: "input_image",
-        image_url: `data:${req.file.mimetype};base64,${base64}`
-      });
-    }
-
+    const history = sessions.get(sessionId) || [];
     const input = [
-      ...history.map(item => ({
-        role: item.role === "assistant" ? "assistant" : "user",
-        content: [{ type: "input_text", text: String(item.content || "").slice(0, 6000) }]
-      })),
-      { role: "user", content: userContent }
+      ...history,
+      { role: "user", content: message }
     ];
 
-    const response = await client.responses.create({
-      model: process.env.OPENAI_MODEL || "gpt-6.3-astra",
-      instructions: systemInstructions,
-      tools: [{ type: "web_search" }],
+    const response = await openai.responses.create({
+      model: MODEL,
+      instructions:
+        "Você é J.A.R.V.I.S., um assistente virtual educado, calmo, objetivo e prestativo. " +
+        "Fale em português brasileiro, chame o usuário de senhor quando natural, sem exagerar. " +
+        "Se não souber algo, admita. Não diga que pesquisou na internet se não fez pesquisa. " +
+        "Explique assuntos complexos com clareza e adapte a resposta ao contexto da conversa.",
       input
     });
 
-    const citations = [];
-    for (const output of (response.output || [])) {
-      if (output.type !== "message") continue;
-      for (const part of (output.content || [])) {
-        for (const annotation of (part.annotations || [])) {
-          if (annotation.type === "url_citation" && annotation.url) {
-            citations.push({ title: annotation.title || annotation.url, url: annotation.url });
-          }
-        }
-      }
-    }
+    const reply = response.output_text || "Não consegui gerar uma resposta desta vez.";
 
-    res.json({
-      answer: response.output_text || "Não consegui gerar uma resposta desta vez.",
-      citations: citations.filter((item, index, arr) => arr.findIndex(x => x.url === item.url) === index)
-    });
+    const updated = [
+      ...input,
+      { role: "assistant", content: reply }
+    ].slice(-MAX_MESSAGES);
+    sessions.set(sessionId, updated);
+
+    res.json({ reply, sessionId });
   } catch (error) {
-    console.error(error);
-    res.status(500).json({ error: "Ocorreu um erro ao consultar o J.A.R.V.I.S. Verifique a conexão e tente novamente." });
+    console.error("Erro em /api/chat:", error?.message || error);
+    res.status(500).json({
+      error: "Não consegui conversar com a IA agora. Verifique a configuração do servidor e tente novamente."
+    });
   }
 });
 
-app.get("*", (_req, res) => res.sendFile(path.join(__dirname, "public", "index.html")));
+app.get("*", (req, res) => {
+  res.sendFile(path.join(__dirname, "public", "index.html"));
+});
 
-app.listen(process.env.PORT || 3000, () => {
-  console.log(`J.A.R.V.I.S. disponível em http://localhost:${process.env.PORT || 3000}`);
+app.listen(PORT, () => {
+  console.log(`J.A.R.V.I.S. disponível na porta ${PORT}`);
 });
